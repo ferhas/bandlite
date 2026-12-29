@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">简单手环</string>
+    <string name="title_activity_controlcenter">简单手环</string>
+    <string name="gadgetbridge_running">简单手环正在运行</string>
+</resources>

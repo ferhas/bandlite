@@ -1,0 +1,21 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md', 'tools/site/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: ./gradlew --console=plain :app:testMainlineDebugUnitTest --tests '*lite*' :app:assembleMainlineDebug

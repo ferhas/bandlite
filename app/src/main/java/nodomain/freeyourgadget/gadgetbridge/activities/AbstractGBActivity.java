@@ -23,6 +23,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.View;
@@ -72,6 +73,20 @@ public abstract class AbstractGBActivity extends AppCompatActivity implements GB
             }
         }
     };
+
+    /** BandLite: very large system font scales break these layouts, so cap them. */
+    private static final float MAX_FONT_SCALE = 1.3f;
+
+    @Override
+    protected void attachBaseContext(final Context newBase) {
+        final Configuration config = new Configuration(newBase.getResources().getConfiguration());
+        if (config.fontScale <= MAX_FONT_SCALE) {
+            super.attachBaseContext(newBase);
+            return;
+        }
+        config.fontScale = MAX_FONT_SCALE;
+        super.attachBaseContext(newBase.createConfigurationContext(config));
+    }
 
     @Override
     public void setLanguage(Locale language, boolean invalidateLanguage) {

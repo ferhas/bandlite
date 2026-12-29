@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LiteTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/lite_background</item>
+        <item name="colorPrimary">@color/lite_ok</item>
+        <item name="colorOnPrimary">@color/lite_on_ok</item>
+        <item name="colorPrimaryContainer">@color/lite_ok_container</item>
+        <item name="colorOnPrimaryContainer">@color/lite_on_ok_container</item>
+        <item name="colorSurface">@color/lite_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/lite_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/lite_surface_high</item>
+        <item name="colorOnSurface">@color/lite_text</item>
+        <item name="colorOnSurfaceVariant">@color/lite_text_secondary</item>
+        <item name="colorOutline">@color/lite_text_secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/lite_light_bars</item>
+    </style>
+
+    <!-- 覆盖原版默认的橙红强调色，让搜索、详细设置、关于、备份等子页面与主界面一致 -->
+    <style name="ThemeOverlay.App.Accent.Red.Dark" parent="">
+        <item name="tab_pill">#3CCB93</item>
+        <item name="tab_pill_on">#06251A</item>
+        <item name="subtab_pill">#12352A</item>
+        <item name="subtab_pill_on">#7BE8BD</item>
+    </style>
+    <style name="ThemeOverlay.App.Accent.Red.Light" parent="">
+        <item name="tab_pill">#0E7A55</item>
+        <item name="tab_pill_on">#FFFFFF</item>
+        <item name="subtab_pill">#D3F0E3</item>
+        <item name="subtab_pill_on">#0A5A3F</item>
+    </style>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 覆盖原版同名颜色 -->
+<resources>
+    <color name="primary_light">#0E7A55</color>
+    <color name="primarydark_light">#0E7A55</color>
+    <color name="primary_dark">#3CCB93</color>
+    <color name="primarydark_dark">#3CCB93</color>
+    <color name="accent">#1F9A6E</color>
+    <color name="subtab_pill_dark">#12352A</color>
+    <color name="subtab_pill_on_dark">#7BE8BD</color>
+    <color name="subtab_pill_light">#D3F0E3</color>
+    <color name="primarytext_light">#12141A</color>
+    <color name="primarytext_dark">#F7F8FA</color>
+    <color name="window_background_light">#F2F3F6</color>
+    <color name="surface_container_low_light">#FFFFFF</color>
+    <color name="surface_container_light">#FFFFFF</color>
+    <color name="surface_container_high_light">#E6E8EE</color>
+    <color name="surface_container_highest_light">#DDE0E7</color>
+    <color name="on_surface_variant_light">#4A5160</color>
+    <color name="outline_variant_light">#DDE0E7</color>
+    <color name="window_background_dark">#000000</color>
+    <color name="surface_container_lowest_dark">#000000</color>
+    <color name="surface_container_low_dark">#14161B</color>
+    <color name="surface_container_dark">#14161B</color>
+    <color name="surface_container_high_dark">#1D2027</color>
+    <color name="surface_container_highest_dark">#272B35</color>
+    <color name="on_surface_variant_dark">#B8BFCB</color>
+    <color name="outline_variant_dark">#2A2E38</color>
+    <color name="stat_tile_bg_contrasting_dark">#14161B</color>
+</resources>

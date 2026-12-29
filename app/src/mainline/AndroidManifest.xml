@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BandLite：换掉主界面，并去掉用不到的权限、分享入口、小组件和快捷开关。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" tools:node="remove" />
+    <uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
+    <uses-permission android:name="android.permission.SEND_SMS" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" tools:node="remove" />
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" tools:node="remove" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="me.hackerchick.catima.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="me.hackerchick.catima.debug.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="nz.eloque.foss_wallet.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="nz.eloque.foss_wallet.dev.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="nodomain.freeyourgadget.internethelper.INTERNET" tools:node="remove" />
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" tools:node="remove" />
+    <uses-permission android:name="cyanogenmod.permission.ACCESS_WEATHER_MANAGER" tools:node="remove" />
+    <uses-permission android:name="cyanogenmod.permission.READ_WEATHER" tools:node="remove" />
+    <uses-permission android:name="lineageos.permission.ACCESS_WEATHER_MANAGER" tools:node="remove" />
+    <uses-permission android:name="lineageos.permission.READ_WEATHER" tools:node="remove" />
+    <uses-permission android:name="org.omnirom.omnijaws.READ_WEATHER" tools:node="remove" />
+    <uses-permission android:name="app.comaps.permission.READ_NAVIGATION_DATA" tools:node="remove" />
+    <uses-permission android:name="app.comaps.fdroid.permission.READ_NAVIGATION_DATA" tools:node="remove" />
+    <uses-permission android:name="app.comaps.google.permission.READ_NAVIGATION_DATA" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_ACTIVE_CALORIES_BURNED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_BLOOD_GLUCOSE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_BLOOD_PRESSURE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_BODY_TEMPERATURE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_CYCLING_PEDALING_CADENCE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_DISTANCE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_ELEVATION_GAINED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE_ROUTE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE_VARIABILITY" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HYDRATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_OXYGEN_SATURATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_POWER" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_RESPIRATORY_RATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_SKIN_TEMPERATURE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_SLEEP" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_SPEED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_STEPS" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_STEPS_CADENCE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_TOTAL_CALORIES_BURNED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_VO2_MAX" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_WEIGHT" tools:node="remove" />
+
+    <application>
+        <activity
+            android:name=".lite.LiteActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LiteTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 通知和重启仍会打开原主界面，它会转到 LiteActivity -->
+        <activity
+            android:name=".activities.ControlCenterv2"
+            android:exported="false"
+            android:theme="@style/SplashTheme"
+            tools:node="replace" />
+
+        <!-- 只供应用内部安装表盘 -->
+        <activity
+            android:name=".activities.install.FileInstallerActivity"
+            android:exported="false"
+            tools:node="replace" />
+
+        <activity android:name=".activities.GpxReceiverActivity" tools:node="remove" />
+        <activity android:name=".activities.TextReceiverActivity" tools:node="remove" />
+        <activity android:name=".activities.ExternalPebbleJSActivity" tools:node="remove" />
+        <activity android:name=".activities.fit.FitViewerActivity" tools:node="remove" />
+        <service android:name=".externalevents.NotificationListener" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService0" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService1" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService2" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService3" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService4" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService5" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService6" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService7" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService8" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService9" tools:node="remove" />
+        <receiver android:name=".externalevents.GenericWeatherReceiver" tools:node="remove" />
+        <receiver android:name=".externalevents.UsbAttachReceiver" tools:node="remove" />
+        <receiver android:name=".SleepAlarmWidget" tools:node="remove" />
+        <receiver android:name=".Widget" tools:node="remove" />
+        <receiver android:name=".widgets.launcher.LauncherWidgetProvider" tools:node="remove" />
+        <provider android:name=".contentprovider.PebbleContentProvider" tools:node="remove" />
+    </application>
+</manifest>

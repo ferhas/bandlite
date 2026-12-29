@@ -152,6 +152,19 @@ android {
     }
 
     signingConfigs {
+        bandlite {
+            // The signing key lives outside the repository. BANDLITE_SIGNING is the path of a
+            // properties file next to it. Without it, release builds are signed with the debug key.
+            final def props = new Properties()
+            final def f = System.getenv("BANDLITE_SIGNING") ? new File(System.getenv("BANDLITE_SIGNING")) : null
+            if (f != null) {
+                f.withInputStream { props.load(it) }
+                storeFile new File(f.parentFile, props.storeFile)
+                storePassword props.storePassword
+                keyAlias props.keyAlias
+                keyPassword props.keyPassword
+            }
+        }
         nightly {
             if (System.getProperty("nightly_store_file") != null) {
                 storeFile file(System.getProperty("nightly_store_file"))
@@ -169,8 +182,9 @@ android {
             getIsDefault().set(true)
             // the default build product flavor
             dimension "device_type"
-            //applicationIdSuffix ""
-            //versionNameSuffix ""
+            applicationId "com.bandlite.app"
+            versionName "1.2.0"
+            versionCode 4
         }
 
         banglejs {
@@ -208,6 +222,7 @@ android {
         //}
 
         release {
+            signingConfig = System.getenv("BANDLITE_SIGNING") ? signingConfigs.bandlite : signingConfigs.debug
             minifyEnabled true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }

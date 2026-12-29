@@ -307,6 +307,14 @@ public class ControlCenterv2 extends AppCompatActivity
         SplashScreen.installSplashScreen(this);
         AbstractGBActivity.init(this, AbstractGBActivity.NO_ACTIONBAR);
         super.onCreate(savedInstanceState);
+        final Intent launcher = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if (launcher != null && launcher.getComponent() != null
+                && !ControlCenterv2.class.getName().equals(launcher.getComponent().getClassName())) {
+            // BandLite: another activity is the main screen, this one only forwards to it
+            startActivity(launcher);
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_main);
 
         GBPrefs prefs = GBApplication.getPrefs();

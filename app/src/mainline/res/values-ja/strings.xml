@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandLite</string>
+    <string name="title_activity_controlcenter">BandLite</string>
+    <string name="gadgetbridge_running">BandLite 実行中</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lite_background">#000000</color>
+    <color name="lite_surface">#14161B</color>
+    <color name="lite_surface_high">#272B35</color>
+    <color name="lite_text">#F7F8FA</color>
+    <color name="lite_text_secondary">#B8BFCB</color>
+    <color name="lite_line">#2A2E38</color>
+    <color name="lite_track">#333844</color>
+    <color name="lite_heart">#FF5C74</color>
+    <color name="lite_heart_dim">#8C2C40</color>
+    <color name="lite_sleep">#7C86FF</color>
+    <color name="lite_sleep_light">#B9C0FF</color>
+    <color name="lite_sleep_rem">#4FD1E0</color>
+    <color name="lite_steps">#FFC247</color>
+    <color name="lite_steps_dim">#80622A</color>
+    <color name="lite_ok">#3CCB93</color>
+    <color name="lite_on_ok">#06251A</color>
+    <color name="lite_ok_container">#12352A</color>
+    <color name="lite_on_ok_container">#7BE8BD</color>
+    <bool name="lite_light_bars">false</bool>
+</resources>
